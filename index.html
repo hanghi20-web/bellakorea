@@ -1055,6 +1055,32 @@ html.modal-open,html.modal-open body{overflow:hidden}
   function t(k){ return I18N[lang][k]; }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
+  /* ---------- Comprar / Ver todo: new tab on desktop, same tab on mobile & in-app ---------- */
+  function isDesktopWindow(){
+    var ua = (navigator.userAgent || "");
+    var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|BytedanceWebview|Bytedance|Musical_ly|MicroMessenger|Line\/|KAKAOTALK|NAVER|WebView|(^|[;(\s])wv([;)\s]|$)/i.test(ua);
+    var ipadDesktopUA = /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+    var mobile = /Android|iPhone|iPad|iPod|Mobile|Mobi/i.test(ua) || ipadDesktopUA;
+    var w = window.innerWidth || document.documentElement.clientWidth || 0;
+    return w > 768 && !inApp && !mobile;
+  }
+
+  function applyLinkTargets(root){
+    var desktop = isDesktopWindow();
+    var scope = root || document;
+    var links = scope.querySelectorAll("a.buy, a.view-all");
+    for(var i=0;i<links.length;i++){
+      var a = links[i];
+      if(desktop){
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener");
+      } else {
+        a.removeAttribute("target");
+        a.removeAttribute("rel");
+      }
+    }
+  }
+
   function totalProducts(){
     var n = 0;
     for(var i=0;i<CATS.length;i++) n += CATS[i].products.length;
@@ -1131,7 +1157,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
     }
 
     html += '</div><div class="panel-foot"><span>'+t("footNote")+'</span>'
-      + '<a href="'+STORE+'" referrerpolicy="no-referrer-when-downgrade">'+t("viewAll")+' →</a></div></div>';
+      + '<a class="view-all" href="'+STORE+'" referrerpolicy="no-referrer-when-downgrade">'+t("viewAll")+' →</a></div></div>';
     return html;
   }
 
@@ -1148,6 +1174,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
     var c = catByKey(key);
     var alreadyOpen = panelEl.classList.contains("open") && panelEl.style.height === "auto";
     panelEl.innerHTML = panelHTML(c);
+    applyLinkTargets(panelEl);
     panelEl.classList.add("open");
     openKey = key;
     try{ sessionStorage.setItem("bk_open", key); }catch(e){}
@@ -1236,7 +1263,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
   }
 
   function renderSpots(){
-    if(spotEl){ spotEl.innerHTML = spotsHTML(); }
+    if(spotEl){ spotEl.innerHTML = spotsHTML(); applyLinkTargets(spotEl); }
   }
 
   function dealsHTML(){
@@ -1270,11 +1297,12 @@ html.modal-open,html.modal-open body{overflow:hidden}
       + '</div>'
       + '<div class="deals">'+dealsHTML()+'</div>'
       + '<div class="panel-foot"><span>'+t("footNote")+'</span>'
-      + '<a href="'+STORE+'" referrerpolicy="no-referrer-when-downgrade">'+t("viewAll")+' →</a></div></div>';
+      + '<a class="view-all" href="'+STORE+'" referrerpolicy="no-referrer-when-downgrade">'+t("viewAll")+' →</a></div></div>';
   }
 
   function openSale(animate){
     salePanelEl.innerHTML = saleHTML();
+    applyLinkTargets(salePanelEl);
     saleOpen = true;
     saleBar.setAttribute("aria-expanded", "true");
     try{ sessionStorage.setItem("bk_sale", "1"); }catch(e){}
@@ -1365,6 +1393,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
       +     '<a class="buy modal-cta" href="'+it.link+'" referrerpolicy="no-referrer-when-downgrade">'+t("ctaModal")+'</a>'
       +   '</div>'
       + '</div>';
+    applyLinkTargets(modalEl);
   }
 
   function openDetail(pid){
@@ -1428,6 +1457,16 @@ html.modal-open,html.modal-open body{overflow:hidden}
     });
   }
 
+  // keep the new-tab / same-tab decision in sync when the viewport changes
+  var targetT = null;
+  function refreshTargets(){
+    if(targetT) window.clearTimeout(targetT);
+    targetT = window.setTimeout(function(){ applyLinkTargets(); }, 120);
+  }
+  window.addEventListener("resize", refreshTargets);
+  window.addEventListener("orientationchange", refreshTargets);
+  window.addEventListener("load", refreshTargets);
+
   // init
   for(var k2=0;k2<langBtns.length;k2++){ langBtns[k2].classList.toggle("on", langBtns[k2].getAttribute("data-lang")===lang); }
   applyStaticText();
@@ -1435,6 +1474,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
   catsEl.innerHTML = cardsHTML();
   if(openKey){ openCat(openKey, {animate:false}); } else { syncCards(); }
   if(saleOpen){ openSale(false); }
+  applyLinkTargets();
 })();
 </script>
 </body>
