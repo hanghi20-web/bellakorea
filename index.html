@@ -375,6 +375,13 @@ footer .wrap{padding-top:18px;padding-bottom:calc(30px + env(safe-area-inset-bot
 footer p{margin:0 0 6px;font-size:11px;line-height:1.65;color:var(--muted);max-width:68ch}
 footer .sig{font-family:var(--display);font-size:16px;color:var(--ink);margin-bottom:8px;letter-spacing:.01em}
 footer .ia-note{color:var(--ink-2);opacity:.85}
+footer .legal{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+footer .legal-disc{color:var(--ink-2);font-weight:600}
+footer .legal-disc-en{color:var(--ink-2)}
+html[lang="en"] .legal-disc-en{display:none}
+footer .legal-refund{margin-top:6px}
+footer .legal a{color:var(--accent);font-weight:700;text-decoration:none}
+footer .legal a:hover,footer .legal a:focus-visible{text-decoration:underline}
 
 /* ---------- product detail modal ---------- */
 html.modal-open,html.modal-open body{overflow:hidden}
@@ -590,6 +597,11 @@ html.modal-open,html.modal-open body{overflow:hidden}
     <p class="sig">BellaKorea · Los Angeles</p>
     <p data-i18n="foot1"></p>
     <p class="ia-note" data-i18n="footAi">✦ Imágenes ilustrativas: algunas escenas con modelos están creadas con IA (con fotos oficiales de los productos Nu Skin) y otras son fotos oficiales de Nu Skin. Los productos, precios y enlaces corresponden a Nu Skin.</p>
+    <div class="legal">
+      <p class="legal-disc" data-i18n="footDisc">Sitio web creado por una afiliada independiente. Este sitio no ha sido elaborado ni aprobado por Nu Skin Enterprises, Inc. ni sus empresas afiliadas.</p>
+      <p class="legal-disc-en" data-i18n="footDiscEn">Independent Brand Affiliate Produced Website - This website is not produced or approved by Nu Skin Enterprises, Inc. or its affiliated companies.</p>
+      <p class="legal-refund"><a class="refund-link" href="https://www.nuskin.com/content/dam/office/n_america/shared/en/business_materials/nuskin_refund_policy.pdf" target="_blank" rel="noopener" data-i18n="footRefund">Política de reembolso y cambios de Nu Skin (PDF oficial)</a></p>
+    </div>
   </div>
 </footer>
 
@@ -625,6 +637,9 @@ html.modal-open,html.modal-open body{overflow:hidden}
       love:"Por qué lo aman",
       foot1:"BellaKorea es una Brand Affiliate independiente de Nu Skin en Los Ángeles. Los precios y la disponibilidad los define Nu Skin; el pedido, el pago y el envío se completan en nuskin.com.",
       footAi:"✦ Imágenes ilustrativas: algunas escenas con modelos están creadas con IA (con fotos oficiales de los productos Nu Skin) y otras son fotos oficiales de Nu Skin. Los productos, precios y enlaces corresponden a Nu Skin.",
+      footDisc:"Sitio web creado por una afiliada independiente. Este sitio no ha sido elaborado ni aprobado por Nu Skin Enterprises, Inc. ni sus empresas afiliadas.",
+      footDiscEn:"Independent Brand Affiliate Produced Website - This website is not produced or approved by Nu Skin Enterprises, Inc. or its affiliated companies.",
+      footRefund:"Política de reembolso y cambios de Nu Skin (PDF oficial)",
       nProducts:function(n){return n+(n===1?" producto":" productos");},
       from:"desde",
       buy:"Comprar",
@@ -662,6 +677,9 @@ html.modal-open,html.modal-open body{overflow:hidden}
       love:"Why they love it",
       foot1:"BellaKorea is an independent Nu Skin Brand Affiliate in Los Angeles. Prices and availability are set by Nu Skin; order, payment and shipping are completed at nuskin.com.",
       footAi:"✦ Illustrative images: some scenes with models are AI-created (using official Nu Skin product photos) and others are official Nu Skin photos. Products, prices and links belong to Nu Skin.",
+      footDisc:"Independent Brand Affiliate Produced Website - This website is not produced or approved by Nu Skin Enterprises, Inc. or its affiliated companies.",
+      footDiscEn:"Independent Brand Affiliate Produced Website - This website is not produced or approved by Nu Skin Enterprises, Inc. or its affiliated companies.",
+      footRefund:"Nu Skin Refund & Exchange Policy (official PDF)",
       nProducts:function(n){return n+(n===1?" product":" products");},
       from:"from",
       buy:"Buy",
